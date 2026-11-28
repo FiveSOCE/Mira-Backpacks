@@ -2,14 +2,14 @@
 
 MiraBackpacks is the permanent chestplate-linked inventory backend used by the MiraEnchantments **Backpack** enchant. Each qualifying chestplate owns its own UUID-backed, persistent storage, with six capacity levels, duplicate safety, read-only staff inspection and audited recovery.
 
-## Versioned JAR downloads
+## Downloads and compatibility
 
-| Paper server target | Java | Final JAR | Direct asset |
+| Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **1.18.2** | 17 | `MiraBackpacks_1.18.2.jar` | [Legacy JAR](https://github.com/FiveSOCE/Mira-Backpacks/releases/download/dev-1.18.2/MiraBackpacks_1.18.2.jar) |
-| **1.21.11–26.2** | 21 baseline; modern server may require Java 25 | `MiraBackpacks_1.21.11-26.2.jar` | [Modern JAR](https://github.com/FiveSOCE/Mira-Backpacks/releases/download/compat-modern-1.21.11-26.2/MiraBackpacks_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraBackpacks_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Backpacks/releases/download/dev-1.18.2/MiraBackpacks_1.18.2.jar) |
+| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraBackpacks_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Backpacks/releases/download/compat-modern-1.21.11-26.2/MiraBackpacks_1.21.11-26.2.jar) |
 
-Download links become usable once the corresponding CI run succeeds and publishes the release asset. **Paper 1.19–1.21.10 and in-game feature parity have not been certified.** The server must use the matching version of MiraCore and should not load both Backpacks JARs simultaneously.
+Install only one versioned JAR. A successful compilation is not a guarantee of in-game feature compatibility.
 
 [Legacy source](https://github.com/FiveSOCE/Mira-Backpacks/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Backpacks) · [All releases](https://github.com/FiveSOCE/Mira-Backpacks/releases)
 
