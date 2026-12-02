@@ -24,7 +24,7 @@ val downloadMiraCore by tasks.registering {
     doLast {
         if (miraCoreJar.exists() && sha256(miraCoreJar) == miraCoreSha256) return@doLast
         miraCoreJar.parentFile.mkdirs()
-        URI("https://github.com/FiveSOCE/MIra-core/releases/download/v$miraCoreVersion/MiraCore-$miraCoreVersion.jar").toURL().openStream().use { input ->
+        URI("https://github.com/FiveSOCE/Valkyria-Core/releases/download/v$miraCoreVersion/MiraCore-$miraCoreVersion.jar").toURL().openStream().use { input ->
             miraCoreJar.outputStream().use { output -> input.copyTo(output) }
         }
         check(sha256(miraCoreJar) == miraCoreSha256) { "Downloaded MiraCore JAR failed SHA-256 verification" }
