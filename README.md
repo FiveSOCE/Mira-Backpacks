@@ -28,7 +28,7 @@ ValkyriaBackpacks is the persistent chestplate-linked inventory backend used by 
 
 - **Required:** ValkyriaCore, providing the legacy `MiraCore` API while other plugins migrate.
 - **Required to make Backpack-enchanted chestplates:** ValkyriaEnchantments, still providing the original `MiraEnchantments` API alias. Backpacks can compile independently, but normal player use depends on the enchant integration.
-- **Paper:** 1.18.2 for the legacy JAR, or modern 1.21.11–26.3 as the configured modern compilation target (verification pending).
+- **Paper:** 1.18.2 for the legacy JAR, or modern 1.21.11–26.3 as the configured modern compilation target; in-game compatibility testing remains outstanding.
 - **Runtime:** Java 17 for legacy or Java 21+ as required by the modern server.
 
 ## Permissions
