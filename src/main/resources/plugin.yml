@@ -1,9 +1,10 @@
-name: MiraBackpacks
+name: ValkyriaBackpacks
+provides: [MiraBackpacks]
 version: ${version}
-main: gg.mira.backpacks.MiraBackpacksPlugin
+main: gg.valkyria.backpacks.ValkyriaBackpacksPlugin
 api-version: '1.21'
 author: FiveSOCE
-description: Chestplate-linked persistent backpack storage for the Mira ecosystem.
+description: Chestplate-linked persistent backpack storage for Project Valkyria.
 depend: [MiraCore]
 commands:
   backpack:
@@ -16,3 +17,17 @@ permissions:
   mirabackpacks.admin.inspect: {default: op}
   mirabackpacks.admin.edit: {default: op}
   mirabackpacks.admin.recover: {default: op}
+
+  valkyriabackpacks.use:
+    description: Access ValkyriaBackpacks.
+    default: true
+    children: {mirabackpacks.use: true}
+  valkyriabackpacks.admin.inspect:
+    default: op
+    children: {mirabackpacks.admin.inspect: true}
+  valkyriabackpacks.admin.edit:
+    default: op
+    children: {mirabackpacks.admin.edit: true}
+  valkyriabackpacks.admin.recover:
+    default: op
+    children: {mirabackpacks.admin.recover: true}
