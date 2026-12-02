@@ -1,19 +1,28 @@
-# MiraBackpacks
+# ValkyriaBackpacks
 
-MiraBackpacks is the permanent chestplate-linked inventory backend used by the MiraEnchantments **Backpack** enchant. Each qualifying chestplate owns its own UUID-backed, persistent storage, with six capacity levels, duplicate safety, read-only staff inspection and audited recovery.
+ValkyriaBackpacks is the persistent chestplate-linked inventory backend used by the ValkyriaEnchantments **Backpack** enchant. Each qualifying chestplate owns its own UUID-backed, persistent storage, with six capacity levels, duplicate safety, read-only staff inspection and audited recovery.
 
 ## Downloads and compatibility
 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
-| **Paper 1.18.2** | 17 | `MiraBackpacks_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Mira-Backpacks/releases/download/dev-1.18.2/MiraBackpacks_1.18.2.jar) |
-| **Paper 1.21.11–26.2** | Java 21 baseline; Paper 26.2 may require Java 25 | `MiraBackpacks_1.21.11-26.2.jar` | [Download modern JAR](https://github.com/FiveSOCE/Mira-Backpacks/releases/download/compat-modern-1.21.11-26.2/MiraBackpacks_1.21.11-26.2.jar) |
+| **Paper 1.18.2** | 17 | `MiraBackpacks_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Backpacks/releases/download/dev-1.18.2/MiraBackpacks_1.18.2.jar) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaBackpacks_1.21.11-26.3.jar` | [Modern release — CI verification pending](https://github.com/FiveSOCE/Valkyria-Backpacks/releases) |
 
-**Build status:** Version-specific direct links are provided where published. A GitHub Actions or Releases link means the corresponding versioned JAR has not been verified. Compilation alone does not establish in-game compatibility; intermediate versions 1.19–1.21.10 remain unverified unless specifically documented.
+**Build status:** ValkyriaBackpacks modern 26.3 build is awaiting CI compilation, release publication and asset verification. The legacy MiraBackpacks builds remain unchanged. In-game testing of stored backpacks after migration remains outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
-[Legacy source](https://github.com/FiveSOCE/Mira-Backpacks/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Mira-Backpacks) · [All releases](https://github.com/FiveSOCE/Mira-Backpacks/releases)
+[Legacy source](https://github.com/FiveSOCE/Valkyria-Backpacks/tree/compat/1.18.2) · [Modern source](https://github.com/FiveSOCE/Valkyria-Backpacks) · [All releases](https://github.com/FiveSOCE/Valkyria-Backpacks/releases)
+
+## Project Valkyria rebrand and safe migration
+
+- Paper plugin identity: `ValkyriaBackpacks`, with `provides: [MiraBackpacks]` to keep older dependent plugins loadable.
+- The new bootstrap class is `gg.valkyria.backpacks.ValkyriaBackpacksPlugin`; the old `gg.mira.backpacks.MiraBackpacksPlugin.BackpacksApi` service remains available so ValkyriaEnchantments and older rune integrations can load.
+- Player-facing command remains `/backpack` (alias `/bp`). New `valkyriabackpacks.*` permission nodes grant their existing `mirabackpacks.*` counterparts.
+- Existing chestplates keep the original `mirabackpacks:backpack_id`, `mirabackpacks:backpack_level`, and `miraenchantments:enchant_backpack` item data keys. These identifiers are not player-visible.
+- Missing data files are copied from `plugins/MiraBackpacks/` into `plugins/ValkyriaBackpacks/` on first startup, without deleting or overwriting either side's existing records.
+- The Paper 1.18.2 release retains the original filename and plugin identity. Back up plugin data before switching modern JARs; never install old and new plugin versions simultaneously.
 
 ## Dependencies
 
