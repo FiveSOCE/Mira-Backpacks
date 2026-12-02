@@ -1,1 +1,1 @@
-rootProject.name = "MiraBackpacks"
+rootProject.name = "ValkyriaBackpacks"
