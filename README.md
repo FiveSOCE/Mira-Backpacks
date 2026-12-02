@@ -7,9 +7,9 @@ ValkyriaBackpacks is the persistent chestplate-linked inventory backend used by 
 | Server target | Java | Final JAR name | Download |
 | --- | --- | --- | --- |
 | **Paper 1.18.2** | 17 | `MiraBackpacks_1.18.2.jar` | [Download 1.18.2 JAR](https://github.com/FiveSOCE/Valkyria-Backpacks/releases/download/dev-1.18.2/MiraBackpacks_1.18.2.jar) |
-| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaBackpacks_1.21.11-26.3.jar` | [Modern release — CI verification pending](https://github.com/FiveSOCE/Valkyria-Backpacks/releases) |
+| **Paper 1.21.11–26.3** | Java 21 baseline; Paper 26.3 requires Java 25 | `ValkyriaBackpacks_1.21.11-26.3.jar` | [Download ValkyriaBackpacks JAR](https://github.com/FiveSOCE/Valkyria-Backpacks/releases/download/valkyria-modern-1.21.11-26.3/ValkyriaBackpacks_1.21.11-26.3.jar) |
 
-**Build status:** ValkyriaBackpacks modern 26.3 build is awaiting CI compilation, release publication and asset verification. The legacy MiraBackpacks builds remain unchanged. In-game testing of stored backpacks after migration remains outstanding.
+**Build status:** ValkyriaBackpacks passed both configured Paper API checks and the JAR was published and downloaded for verification. In-game data migration testing on 26.3 is still outstanding.
 
 **Installation:** Back up plugin data, remove older JAR copies and install only the build matching your server. Never install both builds together.
 
