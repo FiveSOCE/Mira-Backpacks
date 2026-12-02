@@ -26,9 +26,9 @@ ValkyriaBackpacks is the persistent chestplate-linked inventory backend used by 
 
 ## Dependencies
 
-- **Required:** MiraCore, compatible with the selected Paper version.
-- **Required to make Backpack-enchanted chestplates:** MiraEnchantments, with a matching API version. Backpacks can compile independently, but normal player use depends on the enchant integration.
-- **Paper:** 1.18.2 for the legacy JAR, or modern 1.21.11–26.2 as the validated build target.
+- **Required:** ValkyriaCore, providing the legacy `MiraCore` API while other plugins migrate.
+- **Required to make Backpack-enchanted chestplates:** ValkyriaEnchantments, still providing the original `MiraEnchantments` API alias. Backpacks can compile independently, but normal player use depends on the enchant integration.
+- **Paper:** 1.18.2 for the legacy JAR, or modern 1.21.11–26.3 as the configured modern compilation target (verification pending).
 - **Runtime:** Java 17 for legacy or Java 21+ as required by the modern server.
 
 ## Permissions
@@ -42,7 +42,7 @@ ValkyriaBackpacks is the persistent chestplate-linked inventory backend used by 
 
 ## Architecture
 
-MiraBackpacks is the brain behind backpack storage.
+ValkyriaBackpacks is the brain behind backpack storage.
 
 MiraEnchantments owns the Backpack rune and enchant application. When Backpack is first applied to a chestplate, MiraEnchantments calls the MiraBackpacks API. MiraBackpacks assigns that chestplate a permanent backpack UUID and creates the backing storage.
 
