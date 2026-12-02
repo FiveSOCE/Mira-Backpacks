@@ -31,7 +31,7 @@ import java.io.File;
 import java.io.IOException;
 import java.util.*;
 
-public final class MiraBackpacksPlugin extends JavaPlugin implements Listener, TabExecutor {
+public class MiraBackpacksPlugin extends JavaPlugin implements Listener, TabExecutor {
     private MiraCore core;
     private BackpackService service;
     private NamespacedKey idKey;
@@ -41,15 +41,16 @@ public final class MiraBackpacksPlugin extends JavaPlugin implements Listener, T
 
     @Override
     public void onEnable() {
+        ValkyriaBackpacksDataMigration.migrate(this);
         core = MiraCoreProvider.require();
-        idKey = new NamespacedKey(this, "backpack_id");
-        levelKey = new NamespacedKey(this, "backpack_level");
+        idKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirabackpacks:backpack_id"));
+        levelKey = java.util.Objects.requireNonNull(NamespacedKey.fromString("mirabackpacks:backpack_level"));
         enchantBackpackKey = NamespacedKey.fromString("miraenchantments:enchant_backpack");
         service = new BackpackService(this);
 
         getServer().getServicesManager().register(BackpacksApi.class, service, this, ServicePriority.Normal);
         core.services().register(BackpacksApi.class, service);
-        core.modules().register(this, "MiraBackpacks");
+        core.modules().register(this, "ValkyriaBackpacks");
         core.modules().setHealth(this, ModuleHealth.HEALTHY,
                 "Chestplate-linked backpack UUID storage ready");
 
@@ -61,7 +62,7 @@ public final class MiraBackpacksPlugin extends JavaPlugin implements Listener, T
 
         getServer().getScheduler().runTaskTimer(this, this::enforceWornSessions, 1L, 1L);
         getServer().getScheduler().runTaskTimer(this, this::auditLoadedDuplicates, 100L, 100L);
-        getLogger().info("MiraBackpacks v" + getPluginMeta().getVersion() + " enabled with " + service.recordCount() + " stored backpack(s).");
+        getLogger().info("ValkyriaBackpacks v" + getPluginMeta().getVersion() + " enabled with " + service.recordCount() + " stored backpack(s).");
     }
 
     @Override
@@ -299,7 +300,7 @@ public final class MiraBackpacksPlugin extends JavaPlugin implements Listener, T
         }
         for (Map.Entry<UUID, Integer> entry : counts.entrySet()) {
             if (entry.getValue() <= 1) continue;
-            core.audit().record("MiraBackpacks", "DUPLICATE_BACKPACK_ID", null, "SYSTEM", entry.getKey().toString(),
+            core.audit().record("ValkyriaBackpacks", "DUPLICATE_BACKPACK_ID", null, "SYSTEM", entry.getKey().toString(),
                     "Duplicate linked chestplate UUID detected", Map.of("count", Integer.toString(entry.getValue())));
         }
     }
